@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repro_ready",
+      "front_man": "repro_ready_assistant",
+      "aliases": [
+        "repro_ready",
+        "repro_ready_assistant"
+      ],
+      "url": "repro_ready"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

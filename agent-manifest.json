@@ -1,0 +1,65 @@
+{
+  "brand": "ReproReady Assistant",
+  "networks": [
+    {
+      "name": "repro_ready",
+      "front_man": "repro_ready_assistant",
+      "hocon": "./repro_ready.network.json",
+      "description": "Turn a vague complaint into a developer-ready bug report: intake questions, completeness score, severity, duplicate check and a confirmed export.",
+      "tags": ["agentified-website", "qa", "bug-reports"],
+      "sample_queries": [
+        "Login is broken, I keep tapping and can't get in. Help me write a bug report.",
+        "Score my report: summary 'Checkout total is wrong', actual 'Discount code is ignored on mobile', frequency 'always'. What is missing?",
+        "Here are the details: iPhone 12, iOS 17.4, Safari. Steps: open site, tap Log in, enter email and password, tap the blue button. Expected: signed in. Actual: nothing happens. It happens always, 5 of 5 tries. Update my report.",
+        "Export my bug report as GitHub Markdown.",
+        "Can you fix the login bug for me and deploy the patch?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no partner sites. Other agent sites may call this network; the shared score_report read is open to every site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repro_ready",
+    "front_man": "repro_ready_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": { "primary": "#0f766e" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repro_ready",
+        "front_man": "repro_ready_assistant",
+        "aliases": ["repro_ready", "repro_ready_assistant"],
+        "url": "repro_ready"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_report_state", "score_report", "add_evidence", "export_issue"]
+  }
+}

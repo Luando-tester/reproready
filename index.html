@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReproReady — Turn “it's broken” into a developer-ready bug report</title>
+<meta name="description" content="ReproReady is an open agentic website that turns vague complaints into developer-ready bug reports: intake questions, completeness score, severity, duplicate check, and a confirmed export.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assistant.css">
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<header class="hero">
+  <p class="eyebrow">Open agentic website · built by a manual QA engineer</p>
+  <h1>ReproReady</h1>
+  <p class="tagline">Turn “it's broken” into a developer-ready bug report.</p>
+  <p class="sub">Paste a vague complaint. ReproReady asks for what's missing, scores the report,
+  suggests severity, checks for duplicates, and exports a clean issue — only after you confirm.
+  Other agent websites can call this network by URL to do the same for their users.</p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="report-heading">
+    <h2 id="report-heading">1. Describe the problem</h2>
+    <form id="report-form">
+      <label>Your complaint, in your own words
+        <textarea id="complaint" rows="2"></textarea>
+      </label>
+      <label>One-line summary
+        <input id="field-summary" type="text" placeholder="Login button does nothing on Safari iOS 17">
+      </label>
+      <label>Steps to reproduce <span class="hint">(one step per line)</span>
+        <textarea id="field-steps" rows="4" placeholder="Open the site&#10;Tap Log in&#10;Enter email and password&#10;Tap the blue Log in button"></textarea>
+      </label>
+      <div class="grid">
+        <label>Expected result
+          <textarea id="field-expected" rows="2"></textarea>
+        </label>
+        <label>Actual result
+          <textarea id="field-actual" rows="2"></textarea>
+        </label>
+        <label>Environment <span class="hint">(device, OS, browser)</span>
+          <input id="field-environment" type="text">
+        </label>
+        <label>Frequency
+          <input id="field-frequency" type="text" placeholder="Always, 5 of 5 tries">
+        </label>
+      </div>
+      <label>Evidence <span class="hint">(screenshot, video, log — describe or note attached)</span>
+        <input id="field-evidence" type="text">
+      </label>
+    </form>
+    <button id="example-button" type="button">Fill a complete example</button>
+  </section>
+
+  <section class="card" aria-labelledby="score-heading">
+    <h2 id="score-heading">2. Report quality</h2>
+    <div class="score-row">
+      <div class="score-big"><span id="score-number">0</span><span class="score-max">/100</span></div>
+      <div>
+        <p id="score-grade" class="grade">too vague</p>
+        <div class="bar"><div id="score-bar"></div></div>
+        <p id="severity-line"></p>
+      </div>
+    </div>
+    <h3>Still missing</h3>
+    <ul id="missing-list"></ul>
+    <h3>Possible duplicates</h3>
+    <ul id="duplicate-list"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="export-heading">
+    <h2 id="export-heading">3. Developer-ready report</h2>
+    <pre id="report-preview"></pre>
+    <button id="export-button" type="button">Export as GitHub Markdown</button>
+    <p id="export-status" role="status"></p>
+    <p class="note">Export is final, so ReproReady always asks you to confirm first — on this page and in the assistant.</p>
+  </section>
+
+  <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask ReproReady</h2>
+    <p>Tell the assistant what's broken. It will ask for the missing details, score your report, and export it after your confirmation.</p>
+    <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens. The scoring on this page works without any key.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="agents-heading">
+    <h2 id="agents-heading">For other agent websites</h2>
+    <p>This site publishes an agent network other agentic websites can call by URL:
+    an intake interviewer, a triage analyst, and a repro writer. The shared
+    <code>score_report</code> read is open to every site, so your assistant can turn a
+    user's complaint into a scored, developer-ready report without leaving your page.</p>
+  </section>
+</main>
+
+<footer>
+  <p>ReproReady — an open agentic website for the Open Agentic Web Challenge. Scoring is deterministic and runs in your browser; the assistant uses your own LLM key.</p>
+</footer>
+</body>
+</html>
